@@ -413,6 +413,7 @@ def tambah_denda(df):
         print("Input harus berupa angka bulat lebih dari 0!")
         return df
 
+    jumlah_hari_terlambat = int(hari_str)
     denda_per_hari = 500
     total_denda = jumlah_hari_terlambat * denda_per_hari
     status = "Belum Lunas"
@@ -457,6 +458,7 @@ def ubah_denda(df):
             hari_baru_str = input("Masukkan jumlah keterlambatan baru (hari): ").strip()
             if validasi_angka_positif(hari_baru_str):
                 hari_baru = int(hari_baru_str)
+                denda_per_hari = 500
                 df.loc[index_baris, "KETERLAMBATAN_HARI"] = hari_baru
                 df.loc[index_baris, "TOTAL_DENDA"] = hari_baru * denda_per_hari
                 print("Keterlambatan dan total denda berhasil diperbarui!")
@@ -472,7 +474,7 @@ def ubah_denda(df):
     else:
         print(f"Data dengan ID Peminjaman '{id_cari}' tidak ditemukan.")
 
-    return
+    return df
 
 
 def hapus_denda(df):
